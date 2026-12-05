@@ -15,17 +15,21 @@ The selector is evaluated by comparing its selected test files with test files c
 
 ## Results
 
-| Repository | Commits | Recall | Reach |
-|---|---:|---:|---:|
-| Click | 17 | 88% | 45% |
-| Flask | 23 | 90% | 52% |
-| Requests | 11 | 100% | 31% |
+| Repository | Commits | Recall | Reach | Random baseline (recall) |
+|---|---:|---:|---:|---:|
+| Click | 17 | 88% | 45% | 45% |
+| Flask | 23 | 90% | 52% | 52% |
+| Requests | 11 | 100% | 31% | 31% |
+
+Recall = share of the test files edited in a commit that the selector picked. Reach = share of the repo's test files the selector picked. Selecting tests at random gives expected recall equal to reach, so recall well above reach indicates real signal.
 
 Proxy evaluation on 51 commits across 3 Python repos: recall is overlap with tests edited in the same commit, not actual test failures; the selector rules were tuned partly on Click.
 
 ## Quick start
 
 Requires Python 3.10 or newer and Git. From this project directory:
+
+Use a full clone (not git clone --depth): co-change mining needs history.
 
 ```shell
 python -m venv .venv
@@ -39,6 +43,14 @@ impactlens analyze --repo ../click --base main --head HEAD
 ```
 
 Replace `../click` and the refs with a local Git repository and the base/head revisions you want to compare. Use `--format json` for JSON output.
+
+## GitHub Action
+
+The workflow in `.github/workflows/impactlens.yml` runs on `pull_request`, installs the package, runs `impactlens analyze`, and posts or updates one PR comment.
+
+Runs only for PRs from branches in the same repository (fork PRs are skipped).
+
+![ImpactLens PR comment](docs/pr-comment.png)
 
 ## How it works
 
@@ -57,3 +69,4 @@ The risk score is a transparent heuristic with weights listed in [`impactlens/ri
 - **Name-matched method calls:** Guessed name-matched method-call links are marked "possible" and can be wrong or miss real dependencies.
 - **Small samples:** The proxy evaluation uses a limited number of commits and measures test-file overlap, not whether tests actually fail.
 - **Fork pull requests:** Fork PRs do not get comments.
+- The Action currently installs the repo it runs in, so it is a self-hosted demo; packaging it as a reusable Action is future work.
