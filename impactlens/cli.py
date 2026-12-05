@@ -31,7 +31,7 @@ def analyze(repo: str, base: str, head: str, depth: int = 3):
 def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    ap = argparse.ArgumentParser(prog="changeradar")
+    ap = argparse.ArgumentParser(prog="impactlens")
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("analyze", help="analyze a diff between two refs")
     a.add_argument("--repo", default=".")

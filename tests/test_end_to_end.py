@@ -2,13 +2,13 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
-from changeradar.cli import analyze
-from changeradar.cochange import select_tests
-from changeradar.diff import git_diff
-from changeradar.graph import RepoGraph, Symbol, build_graph
-from changeradar.impact import Impact, compute_impact
-from changeradar.report import to_markdown
-from changeradar.risk import compute_risk
+from impactlens.cli import analyze
+from impactlens.cochange import select_tests
+from impactlens.diff import git_diff
+from impactlens.graph import RepoGraph, Symbol, build_graph
+from impactlens.impact import Impact, compute_impact
+from impactlens.report import to_markdown
+from impactlens.risk import compute_risk
 
 def sh(cwd, *cmd):
     subprocess.run(cmd, cwd=cwd, check=True, capture_output=True)

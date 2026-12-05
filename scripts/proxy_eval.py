@@ -1,10 +1,10 @@
 import subprocess
 import sys
 
-from changeradar.cochange import mine, name_match, predict, select_tests
-from changeradar.diff import changed_symbols, git_diff, parse_diff
-from changeradar.graph import build_graph
-from changeradar.impact import compute_impact
+from impactlens.cochange import mine, name_match, predict, select_tests
+from impactlens.diff import changed_symbols, git_diff, parse_diff
+from impactlens.graph import build_graph
+from impactlens.impact import compute_impact
 
 repo = sys.argv[1] if len(sys.argv) > 1 else "."
 n = int(sys.argv[2]) if len(sys.argv) > 2 else 20

@@ -20,7 +20,7 @@ def _risk_details(imp: Impact) -> tuple[int, list[str]]:
     return imp.risk_score, imp.risk_reasons
 
 def to_markdown(imp: Impact, max_rows: int = 15) -> str:
-    out = ["## 📡 ChangeRadar report", ""]
+    out = ["## 📡 ImpactLens report", ""]
     risk_score, risk_reasons = _risk_details(imp)
     out.append(f"**Risk:** {risk_score}/100 — {_risk_label(risk_score)}")
     out += [f"- {reason}" for reason in risk_reasons]

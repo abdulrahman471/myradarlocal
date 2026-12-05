@@ -1,4 +1,4 @@
-# ChangeRadar Architecture
+# ImpactLens Architecture
 
 ## Target system overview
 

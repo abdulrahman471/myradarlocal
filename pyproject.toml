@@ -1,5 +1,5 @@
 [project]
-name = "changeradar"
+name = "impactlens"
 version = "0.1.0"
 description = "Symbol-level blast-radius and risk analysis for pull requests"
 requires-python = ">=3.10"
@@ -9,11 +9,11 @@ dependencies = ["networkx>=3.0"]
 dev = ["pytest"]
 
 [project.scripts]
-changeradar = "changeradar.cli:main"
+impactlens = "impactlens.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["changeradar"]
+packages = ["impactlens"]
