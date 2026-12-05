@@ -11,13 +11,17 @@ ImpactLens estimates which Python tests and code may be affected by a change, an
 
 ## Proxy evaluation
 
-| Repository | Recall | Reach |
-|---|---:|---:|
-| Click | 88% | 45% |
-| Flask | 90% | 52% |
-| Requests | 100% | 31% |
+The selector is evaluated by comparing its selected test files with test files changed in each commit.
 
-Proxy evaluation: recall is overlap with tests edited in the same commit, not actual test failures.
+## Results
+
+| Repository | Commits | Recall | Reach |
+|---|---:|---:|---:|
+| Click | 17 | 88% | 45% |
+| Flask | 23 | 90% | 52% |
+| Requests | 11 | 100% | 31% |
+
+Proxy evaluation on 51 commits across 3 Python repos: recall is overlap with tests edited in the same commit, not actual test failures; the selector rules were tuned partly on Click.
 
 ## Quick start
 
@@ -43,8 +47,13 @@ Replace `../click` and the refs with a local Git repository and the base/head re
 - **Co-change:** Mines earlier commits for source/test files changed together, then uses that history to supplement test selection.
 - **Risk score:** Combines confirmed and possible impact, whether tests were selected, frequent co-change history, and risk-sensitive paths into an explainable 0–100 score.
 
+## Risk score
+
+The risk score is a transparent heuristic with weights listed in [`impactlens/risk.py`](impactlens/risk.py), not a trained or calibrated model.
+
 ## Limitations
 
 - **Python only:** The static dependency graph analyzes Python source; other languages and runtime behavior are not modeled.
-- **Guessed links:** Name-based and heuristic links can be wrong or miss real dependencies. Dynamic dispatch, re-exports, and runtime-only coupling may be invisible.
-- **Small samples:** The proxy evaluations use a limited number of commits and measure test-file overlap, not whether tests actually fail.
+- **Name-matched method calls:** Guessed name-matched method-call links are marked "possible" and can be wrong or miss real dependencies.
+- **Small samples:** The proxy evaluation uses a limited number of commits and measures test-file overlap, not whether tests actually fail.
+- **Fork pull requests:** Fork PRs do not get comments.
