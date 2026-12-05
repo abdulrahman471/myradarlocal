@@ -28,7 +28,7 @@ def compute_impact(rg: RepoGraph, changed: set[str], other_files: list[str],
     g = rg.graph
     changed_in_g = [c for c in changed if c in g]
 
-    # Tier 1: confirmed. Follow exact edges only, to full depth.
+    # Tier 1: confirmed; exact edges only, full depth.
     exact_depth: dict[str, int] = {}
     seen = set(changed_in_g)
     layer = list(changed_in_g)
